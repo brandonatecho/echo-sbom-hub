@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Entries are managed with [changie](https://changie.dev): add one with `changie new`.
 
 
+## [v0.6.0] - 2026-12-11
+### Changed
+- Renamed the project from sbom-hub to echo-sbom-hub: the binary, release archives, container image/service, Go module and GitHub repository (buildecho/echo-sbom-hub) all use the new name, and the default data directory is now ~/.echo-sbom-hub. To keep existing settings and sources, run `mv ~/.sbom-hub ~/.echo-sbom-hub` (or pass --data ~/.sbom-hub). The SBOMHUB_* environment variables are unchanged.
+
 ## [v0.5.0] - 2026-12-07
 ### Added
 - Settings sheet. The Dependency-Track URL and key, GitHub token and Echo keys can now be entered in the web UI (gear button, status pills and banners). A real environment variable - from .envrc, a shell profile, a container or service - always wins; the sheet shows each value as From environment, Saved here or Not set. Saved values are kept in a 0600 settings.json, applied immediately, honored by the command line, and secrets are never sent back to the browser. While listening on loopback the API now also rejects foreign Host headers (DNS-rebinding protection).
