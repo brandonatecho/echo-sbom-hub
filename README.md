@@ -23,6 +23,22 @@ much of it Echo already covers.
  Echo image SBOMs ────┘
 ```
 
+## See it work
+
+The web UI: connect Dependency-Track and the Echo keys, add a source with **Prefer Echo**, run it, and read the
+findings with Echo's newest patched build next to each one.
+
+<p align="center">
+  <img alt="Web UI demo: settings, adding a source with Prefer Echo, running it, and the vulnerability findings with Echo coverage" src="docs/media/echo-sbom-hub-web-demo.gif" width="860">
+</p>
+
+The same flow from the command line: `generate`, `generate --prefer-echo`, `echo-coverage`, `convert`, `upload`, and the
+findings.
+
+<p align="center">
+  <img alt="CLI demo: generate an SBOM, prefer Echo, check coverage, convert an SPDX export, upload to Dependency-Track and read the findings" src="docs/media/echo-sbom-hub-cli-demo.gif" width="860">
+</p>
+
 ## Quick start
 
 1. **Install** the program and the generators you need: [Install](docs/01-install.md).
