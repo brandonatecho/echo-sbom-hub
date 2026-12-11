@@ -9,8 +9,8 @@ import (
 	"sort"
 	"strings"
 
-	"github.com/buildecho/sbom-hub/internal/dtrack"
-	"github.com/buildecho/sbom-hub/internal/echocover"
+	"github.com/buildecho/echo-sbom-hub/internal/dtrack"
+	"github.com/buildecho/echo-sbom-hub/internal/echocover"
 )
 
 // ValidUUID reports whether s looks like a Dependency-Track project id.

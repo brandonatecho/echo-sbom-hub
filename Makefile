@@ -1,6 +1,6 @@
 .PHONY: all web build test lint run dev clean tools
 VERSION ?= $(shell git describe --tags --always --dirty 2>/dev/null || echo dev)
-LDFLAGS := -s -w -X github.com/buildecho/sbom-hub/internal/version.Version=$(VERSION)
+LDFLAGS := -s -w -X github.com/buildecho/echo-sbom-hub/internal/version.Version=$(VERSION)
 
 all: web build
 
@@ -8,7 +8,7 @@ web:            ## build the UI into internal/server/dist (embedded by the Go bi
 	cd web && pnpm install --frozen-lockfile && pnpm build
 
 build:          ## build the binary (run `make web` first for the UI)
-	go build -trimpath -ldflags "$(LDFLAGS)" -o dist/sbom-hub ./cmd/sbom-hub
+	go build -trimpath -ldflags "$(LDFLAGS)" -o dist/echo-sbom-hub ./cmd/echo-sbom-hub
 
 test:
 	go test -race -count=1 ./...
@@ -18,9 +18,9 @@ lint:
 	golangci-lint run
 
 run: build
-	./dist/sbom-hub serve
+	./dist/echo-sbom-hub serve
 
-dev:            ## UI on :5173 with API proxy to a locally running `sbom-hub serve`
+dev:            ## UI on :5173 with API proxy to a locally running `echo-sbom-hub serve`
 	cd web && pnpm dev
 
 clean:

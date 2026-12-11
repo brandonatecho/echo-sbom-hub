@@ -164,7 +164,7 @@ export default function App() {
           <TabHint value="sources" label="Sources" hint="Where SBOMs come from: repos, folders, images and Echo images. Add a source, then press Run to generate its SBOM and upload it." />
           <TabHint value="runs" label="Runs" hint="History of each generate-and-upload: status, component count, Echo coverage and any warnings." />
           <TabHint value="inventory" label="Inventory" hint="Everything now in Dependency-Track, one row per application, with its type, location and vulnerabilities. Click one for its components." />
-          <TabHint value="docs" label="Docs" hint="Install, setup and usage guides, built into this app. Also available in a terminal with `sbom-hub docs`." />
+          <TabHint value="docs" label="Docs" hint="Install, setup and usage guides, built into this app. Also available in a terminal with `echo-sbom-hub docs`." />
         </TabsList>
 
         <TabsContent value="sources">

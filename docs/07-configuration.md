@@ -9,11 +9,11 @@ environment* and read-only. A value saved in Settings is used only for variables
 a value and later set the variable in the environment, the environment value takes over and the sheet says the saved one is
 ignored; you can clear it there. Changes made in Settings take effect immediately; changes to the environment need a restart.
 
-**Where saved values live.** In `settings.json` in the data directory (default `~/.sbom-hub`, or `--data`), readable only by
+**Where saved values live.** In `settings.json` in the data directory (default `~/.echo-sbom-hub`, or `--data`), readable only by
 you (mode 0600). They are stored as plain text, like a `.env` file would be, so in a shared or production setup prefer
 environment variables fed from a secret manager. The browser and the API never receive a saved secret back: a saved key
 shows as "Saved", never as its value. The command line (`generate`, `upload`, `echo-coverage`) also honors values saved in
-Settings, from the default data directory `~/.sbom-hub`; if you run `serve --data` with another directory, set the
+Settings, from the default data directory `~/.echo-sbom-hub`; if you run `serve --data` with another directory, set the
 environment variables for the command line instead.
 
 | Variable | Purpose |
@@ -23,7 +23,7 @@ environment variables for the command line instead.
 | `SBOMHUB_ECHO_KEY_NAME`, `SBOMHUB_ECHO_KEY` | Echo platform access key (name + secret): image SBOMs and coverage lookups |
 | `SBOMHUB_ECHO_LIBRARIES_KEY_NAME`, `SBOMHUB_ECHO_LIBRARIES_KEY` | Echo Libraries key (`et-N` username + key): `--prefer-echo` build routing |
 
-`sbom-hub serve` also takes `--addr` (default `127.0.0.1:8088`) and `--data` (default `~/.sbom-hub`).
+`echo-sbom-hub serve` also takes `--addr` (default `127.0.0.1:8088`) and `--data` (default `~/.echo-sbom-hub`).
 
 ## Security model
 
@@ -35,7 +35,7 @@ environment variables for the command line instead.
 - State-changing API calls must be same-origin JSON (CSRF guard).
 - Git URLs must be `https://`, `ssh://` or `git@host:path`, without embedded credentials.
 - Release checksums are signed with Sigstore keyless signing and releases carry build provenance
-  (`gh attestation verify <archive> --repo buildecho/sbom-hub`); see [Install](01-install.md).
+  (`gh attestation verify <archive> --repo buildecho/echo-sbom-hub`); see [Install](01-install.md).
 
 ## Link previews and installing as an app
 

@@ -1,12 +1,12 @@
 # Using the web UI
 
 ```sh
-sbom-hub serve              # web UI and API on http://127.0.0.1:8088
+echo-sbom-hub serve              # web UI and API on http://127.0.0.1:8088
 ```
 
 Open <http://127.0.0.1:8088>. The status bar shows whether Dependency-Track is connected, which Echo keys are set, and
 which generators SBOM Hub found. Use `--addr` to change the address and `--data DIR` to change where state is kept
-(default `~/.sbom-hub/state.json`, mode 0600; in Docker it is the `hub-data` volume).
+(default `~/.echo-sbom-hub/state.json`, mode 0600; in Docker it is the `hub-data` volume).
 
 With Docker, scan local source by mounting it read-only in `compose.yaml` (see the commented `volumes:` line) and use
 the container path, for example `/src/payments-web`.

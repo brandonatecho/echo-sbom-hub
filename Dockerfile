@@ -14,7 +14,7 @@ COPY go.mod ./
 RUN go mod download
 COPY . .
 COPY --from=web /src/internal/server/dist ./internal/server/dist
-RUN CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" -o /out/sbom-hub ./cmd/sbom-hub
+RUN CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" -o /out/echo-sbom-hub ./cmd/echo-sbom-hub
 
 FROM maven:3-eclipse-temurin-21
 RUN apt-get update \
@@ -23,9 +23,9 @@ RUN apt-get update \
  && useradd --create-home --uid 10001 sbomhub \
  && install -d -o sbomhub -g sbomhub /home/sbomhub/data
 COPY --from=anchore/syft:v1.57.2 /syft /usr/local/bin/syft
-COPY --from=build /out/sbom-hub /usr/local/bin/sbom-hub
+COPY --from=build /out/echo-sbom-hub /usr/local/bin/echo-sbom-hub
 USER 10001
 ENV HOME=/home/sbomhub
 EXPOSE 8088
-ENTRYPOINT ["sbom-hub"]
+ENTRYPOINT ["echo-sbom-hub"]
 CMD ["serve", "--addr", "0.0.0.0:8088", "--data", "/home/sbomhub/data"]

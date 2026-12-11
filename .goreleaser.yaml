@@ -1,23 +1,23 @@
 version: 2
-project_name: sbom-hub
+project_name: echo-sbom-hub
 
 before:
   hooks:
     - bash -c 'cd web && pnpm install --frozen-lockfile && pnpm build'
 
 builds:
-  - id: sbom-hub
-    main: ./cmd/sbom-hub
-    binary: sbom-hub
+  - id: echo-sbom-hub
+    main: ./cmd/echo-sbom-hub
+    binary: echo-sbom-hub
     env: [CGO_ENABLED=0]
     goos: [linux, darwin, windows]
     goarch: [amd64, arm64]
     flags: [-trimpath]
     ldflags:
       - -s -w
-      - -X github.com/buildecho/sbom-hub/internal/version.Version={{.Version}}
-      - -X github.com/buildecho/sbom-hub/internal/version.Commit={{.Commit}}
-      - -X github.com/buildecho/sbom-hub/internal/version.Date={{.Date}}
+      - -X github.com/buildecho/echo-sbom-hub/internal/version.Version={{.Version}}
+      - -X github.com/buildecho/echo-sbom-hub/internal/version.Commit={{.Commit}}
+      - -X github.com/buildecho/echo-sbom-hub/internal/version.Date={{.Date}}
 
 archives:
   - formats: [tar.gz]

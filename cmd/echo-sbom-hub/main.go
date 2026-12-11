@@ -1,4 +1,4 @@
-// Command sbom-hub generates SBOMs for first-party code and feeds them, with
+// Command echo-sbom-hub generates SBOMs for first-party code and feeds them, with
 // Echo's image SBOMs, into one OWASP Dependency-Track inventory.
 package main
 
@@ -18,31 +18,31 @@ import (
 	"syscall"
 	"time"
 
-	sbomhub "github.com/buildecho/sbom-hub"
-	"github.com/buildecho/sbom-hub/internal/dtrack"
-	"github.com/buildecho/sbom-hub/internal/echocover"
-	"github.com/buildecho/sbom-hub/internal/generate"
-	"github.com/buildecho/sbom-hub/internal/guides"
-	"github.com/buildecho/sbom-hub/internal/hub"
-	"github.com/buildecho/sbom-hub/internal/runner"
-	"github.com/buildecho/sbom-hub/internal/server"
-	"github.com/buildecho/sbom-hub/internal/settings"
-	"github.com/buildecho/sbom-hub/internal/store"
-	"github.com/buildecho/sbom-hub/internal/version"
+	sbomhub "github.com/buildecho/echo-sbom-hub"
+	"github.com/buildecho/echo-sbom-hub/internal/dtrack"
+	"github.com/buildecho/echo-sbom-hub/internal/echocover"
+	"github.com/buildecho/echo-sbom-hub/internal/generate"
+	"github.com/buildecho/echo-sbom-hub/internal/guides"
+	"github.com/buildecho/echo-sbom-hub/internal/hub"
+	"github.com/buildecho/echo-sbom-hub/internal/runner"
+	"github.com/buildecho/echo-sbom-hub/internal/server"
+	"github.com/buildecho/echo-sbom-hub/internal/settings"
+	"github.com/buildecho/echo-sbom-hub/internal/store"
+	"github.com/buildecho/echo-sbom-hub/internal/version"
 )
 
-const usage = `sbom-hub — one SBOM inventory for everything, including what Echo doesn't serve.
+const usage = `echo-sbom-hub — one SBOM inventory for everything, including what Echo doesn't serve.
 
 Usage:
-  sbom-hub serve    [--addr 127.0.0.1:8088] [--data DIR]   run the API and web UI
-  sbom-hub generate [--type auto|maven|dotnet|syft] [--prefer-echo] [-o FILE] DIR|FILE   write a CycloneDX BOM
-  sbom-hub generate --image REF [-o FILE]                  scan a container image with Syft
-  sbom-hub echo-coverage [--json] BOM.json                 which components Echo serves
-  sbom-hub echo-config maven|nuget                         print config that points a build at Echo
-  sbom-hub convert  SPDX.json [-o FILE]                    SPDX -> CycloneDX
-  sbom-hub upload   --name N --version V [--parent P] [--tag T]... BOM.json
-  sbom-hub docs [GUIDE]                                    list the built-in guides, or print one
-  sbom-hub version
+  echo-sbom-hub serve    [--addr 127.0.0.1:8088] [--data DIR]   run the API and web UI
+  echo-sbom-hub generate [--type auto|maven|dotnet|syft] [--prefer-echo] [-o FILE] DIR|FILE   write a CycloneDX BOM
+  echo-sbom-hub generate --image REF [-o FILE]                  scan a container image with Syft
+  echo-sbom-hub echo-coverage [--json] BOM.json                 which components Echo serves
+  echo-sbom-hub echo-config maven|nuget                         print config that points a build at Echo
+  echo-sbom-hub convert  SPDX.json [-o FILE]                    SPDX -> CycloneDX
+  echo-sbom-hub upload   --name N --version V [--parent P] [--tag T]... BOM.json
+  echo-sbom-hub docs [GUIDE]                                    list the built-in guides, or print one
+  echo-sbom-hub version
 
 Environment (a real environment variable always wins over a value saved in the web UI's Settings):
   SBOMHUB_DTRACK_URL, SBOMHUB_DTRACK_API_KEY   Dependency-Track API server and key
@@ -78,7 +78,7 @@ func main() {
 	case "upload":
 		err = cmdUpload(os.Args[2:])
 	case "version", "--version":
-		fmt.Printf("sbom-hub %s (%s, %s)\n", version.Version, version.Commit, version.Date)
+		fmt.Printf("echo-sbom-hub %s (%s, %s)\n", version.Version, version.Commit, version.Date)
 	case "help", "-h", "--help":
 		fmt.Print(usage)
 	default:
@@ -93,7 +93,7 @@ func main() {
 
 func defaultDataDir() string {
 	home, _ := os.UserHomeDir()
-	return filepath.Join(home, ".sbom-hub")
+	return filepath.Join(home, ".echo-sbom-hub")
 }
 
 // applySettings loads settings saved from the web UI and applies them to the environment for
@@ -132,7 +132,7 @@ func cmdServe(args []string) error {
 	fs := flag.NewFlagSet("serve", flag.ExitOnError)
 	addr := fs.String("addr", "127.0.0.1:8088", "listen address (keep on loopback unless behind authentication)")
 	home, _ := os.UserHomeDir()
-	data := fs.String("data", filepath.Join(home, ".sbom-hub"), "data directory")
+	data := fs.String("data", filepath.Join(home, ".echo-sbom-hub"), "data directory")
 	_ = fs.Parse(args)
 	if err := os.MkdirAll(*data, 0o700); err != nil {
 		return err
@@ -156,7 +156,7 @@ func cmdServe(args []string) error {
 		defer cancel()
 		_ = srv.Shutdown(sctx)
 	}()
-	fmt.Printf("sbom-hub %s listening on http://%s\n", version.Version, *addr)
+	fmt.Printf("echo-sbom-hub %s listening on http://%s\n", version.Version, *addr)
 	if err := srv.ListenAndServe(); !errors.Is(err, http.ErrServerClosed) {
 		return err
 	}
@@ -379,7 +379,7 @@ func printCoverage(w io.Writer, r *echocover.Report, verbose bool) {
 
 func cmdEchoConfig(args []string) error {
 	if len(args) != 1 {
-		return errors.New("usage: sbom-hub echo-config maven|nuget")
+		return errors.New("usage: echo-sbom-hub echo-config maven|nuget")
 	}
 	name := cfgFromEnv(os.TempDir()).EchoLibrariesKeyName
 	if name == "" {
@@ -403,7 +403,7 @@ func cmdDocs(args []string) error {
 		return err
 	}
 	if len(args) == 0 {
-		fmt.Println("Built-in guides (print one with: sbom-hub docs <name>):")
+		fmt.Println("Built-in guides (print one with: echo-sbom-hub docs <name>):")
 		for _, g := range gs {
 			fmt.Printf("  %-16s %s\n", g.Slug, g.Title)
 		}
@@ -418,7 +418,7 @@ func cmdDocs(args []string) error {
 	}
 	b, err := guides.Read(sbomhub.Docs, name)
 	if errors.Is(err, guides.ErrNotFound) {
-		return fmt.Errorf("no guide named %q; run `sbom-hub docs` to list them", args[0])
+		return fmt.Errorf("no guide named %q; run `echo-sbom-hub docs` to list them", args[0])
 	}
 	if err != nil {
 		return err

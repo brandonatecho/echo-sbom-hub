@@ -12,12 +12,12 @@ make web build test
 RUN_MAVEN_E2E=1 go test -run Real ./internal/generate/   # real Maven generation
 ```
 
-Run the UI with hot reload: `go run ./cmd/sbom-hub serve` in one terminal, `make dev` in another.
+Run the UI with hot reload: `go run ./cmd/echo-sbom-hub serve` in one terminal, `make dev` in another.
 
 ## Documentation
 
 User documentation is Markdown: `README.md` and `docs/NN-name.md`. It is embedded in the binary (`embed.go`), shown in the
-web UI's **Docs** tab and printed by `sbom-hub docs`, and GitHub renders the same files. Rules:
+web UI's **Docs** tab and printed by `echo-sbom-hub docs`, and GitHub renders the same files. Rules:
 
 - A guide's first `# ` heading is its title; the numeric filename prefix sets the order and is not part of its URL.
 - Link between guides with relative paths (`[text](02-dependency-track.md#anchor)`); the app turns them into in-app

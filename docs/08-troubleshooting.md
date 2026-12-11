@@ -4,14 +4,14 @@
 
 | Symptom | Cause and fix |
 |---|---|
-| macOS says *"sbom-hub" Not Opened: Apple could not verify it is free of malware* | The download is quarantined and the binary is not notarized. Run `xattr -d com.apple.quarantine sbom-hub`; see [Install](01-install.md). |
+| macOS says *"echo-sbom-hub" Not Opened: Apple could not verify it is free of malware* | The download is quarantined and the binary is not notarized. Run `xattr -d com.apple.quarantine echo-sbom-hub`; see [Install](01-install.md). |
 | A value saved in Settings is not being used | The environment sets that variable and wins; Settings shows it as *From environment*. Change it where it is set (`.envrc`, shell profile, service config) and restart, or clear the environment variable. See [Configuration](07-configuration.md). |
-| Status bar says *Dependency-Track is not configured* | Enter the URL and API key in Settings (the gear, or the banner), or set `SBOMHUB_DTRACK_URL` / `SBOMHUB_DTRACK_API_KEY` in the environment of the `sbom-hub serve` process and restart it. See [Set up Dependency-Track](02-dependency-track.md). |
+| Status bar says *Dependency-Track is not configured* | Enter the URL and API key in Settings (the gear, or the banner), or set `SBOMHUB_DTRACK_URL` / `SBOMHUB_DTRACK_API_KEY` in the environment of the `echo-sbom-hub serve` process and restart it. See [Set up Dependency-Track](02-dependency-track.md). |
 | *Cannot reach Dependency-Track* | The URL must be the API server (port 8080 in the compose stack), reachable from where SBOM Hub runs. Inside Docker use `http://dtrack-apiserver:8080`. |
 | Upload fails with HTTP 401 or 403 | The key is wrong, or its team lacks `BOM_UPLOAD`, `PORTFOLIO_MANAGEMENT` or `PROJECT_CREATION_UPLOAD`. |
 | The per-component screen says vulnerabilities are hidden | The key's team lacks `VIEW_VULNERABILITY`. Add it in Dependency-Track (Administration → Access Management → Teams). |
 | A banner says vulnerability data is missing for .NET or Java | Dependency-Track has no OSV data yet. See [Vulnerability data](02-dependency-track.md#2-vulnerability-data-for-net-and-java). |
-| A generator badge in the status bar says it is *missing* | Install it (see [Install](01-install.md)) and make sure it is on the `PATH` of the `sbom-hub` process. |
+| A generator badge in the status bar says it is *missing* | Install it (see [Install](01-install.md)) and make sure it is on the `PATH` of the `echo-sbom-hub` process. |
 | `dotnet-cyclonedx` fails with a "You must install .NET" message | The tool targets an older .NET runtime than the one installed. Set `DOTNET_ROLL_FORWARD=Major`, and if .NET was installed with a package manager also `DOTNET_ROOT` to the folder that contains `dotnet`. |
 | .NET restore fails with `'x' is not a valid version string` (or `RestoreTask returned false`) | An environment variable named `VERSION` (or `Version`) is set in your CI job. MSBuild turns environment variables into build properties, so it overrides the project version. Rename the variable. |
 | Maven run fails or finds nothing | Run `mvn -v` as the same user to confirm a JDK is found. Projects that set `maven.deploy.skip` are included. |

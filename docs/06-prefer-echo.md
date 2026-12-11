@@ -30,9 +30,9 @@ export SBOMHUB_ECHO_LIBRARIES_KEY_NAME=et-1  SBOMHUB_ECHO_LIBRARIES_KEY=...   # 
 ## Commands
 
 ```sh
-sbom-hub generate --prefer-echo ./my-java-app -o bom.json    # routed build + coverage on stderr
-sbom-hub echo-coverage bom.json                              # coverage for any CycloneDX SBOM
-sbom-hub echo-config maven                                   # settings.xml to adopt in your own builds (also: nuget)
+echo-sbom-hub generate --prefer-echo ./my-java-app -o bom.json    # routed build + coverage on stderr
+echo-sbom-hub echo-coverage bom.json                              # coverage for any CycloneDX SBOM
+echo-sbom-hub echo-config maven                                   # settings.xml to adopt in your own builds (also: nuget)
 ```
 
 For npm, PyPI, Go and Gradle, adopt Echo with the setup guides linked from

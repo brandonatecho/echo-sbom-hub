@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/buildecho/sbom-hub/internal/runner"
+	"github.com/buildecho/echo-sbom-hub/internal/runner"
 )
 
 // Dotnet drives the CycloneDX for .NET global tool (dotnet-cyclonedx).

@@ -20,7 +20,7 @@ export SBOMHUB_DTRACK_API_KEY=odt_...
 
 With Docker Compose, put the key in `.env` as `SBOMHUB_DTRACK_API_KEY=...` and run `docker compose up -d` again.
 
-Then start the app: `sbom-hub serve` and open <http://127.0.0.1:8088>. The status bar at the top should show
+Then start the app: `echo-sbom-hub serve` and open <http://127.0.0.1:8088>. The status bar at the top should show
 *Dependency-Track 5.x*.
 
 ## 2. Vulnerability data for .NET and Java

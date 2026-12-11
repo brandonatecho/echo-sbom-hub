@@ -1,13 +1,13 @@
-# Local stack: Dependency-Track (API + UI + Postgres) and sbom-hub.
+# Local stack: Dependency-Track (API + UI + Postgres) and echo-sbom-hub.
 #
 #   docker compose up -d --build
 #   open http://localhost:8081   Dependency-Track UI (admin / admin, you must change it)
-#   open http://localhost:8088   sbom-hub UI
+#   open http://localhost:8088   echo-sbom-hub UI
 #
-# sbom-hub needs a Dependency-Track API key: Administration > Access Management > Teams >
+# echo-sbom-hub needs a Dependency-Track API key: Administration > Access Management > Teams >
 # Automation, add permissions PORTFOLIO_MANAGEMENT and PROJECT_CREATION_UPLOAD, then create a key.
 # Put it in .env as SBOMHUB_DTRACK_API_KEY=... and run `docker compose up -d` again.
-name: sbom-hub
+name: echo-sbom-hub
 
 services:
   dtrack-apiserver:
@@ -43,7 +43,7 @@ services:
       retries: 5
     volumes: ["dtrack-pg:/var/lib/postgresql"]
 
-  sbom-hub:
+  echo-sbom-hub:
     build: .
     depends_on: [dtrack-apiserver]
     environment:

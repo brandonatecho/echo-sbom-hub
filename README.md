@@ -33,12 +33,12 @@ much of it Echo already covers.
 ```sh
 export SBOMHUB_DTRACK_URL=http://localhost:8080
 export SBOMHUB_DTRACK_API_KEY=odt_...
-sbom-hub serve              # open http://127.0.0.1:8088
+echo-sbom-hub serve              # open http://127.0.0.1:8088
 ```
 
 ## Documentation
 
-These guides are built into the app: open the **Docs** tab in the web UI, or run `sbom-hub docs` in a terminal.
+These guides are built into the app: open the **Docs** tab in the web UI, or run `echo-sbom-hub docs` in a terminal.
 
 | Guide | What it covers |
 |---|---|

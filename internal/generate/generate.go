@@ -8,7 +8,7 @@ import (
 	"fmt"
 	"os/exec"
 
-	"github.com/buildecho/sbom-hub/internal/runner"
+	"github.com/buildecho/echo-sbom-hub/internal/runner"
 )
 
 // ErrNotApplicable means the generator does not recognise the directory.
@@ -33,7 +33,7 @@ type Info struct {
 	Available bool   `json:"available"`
 }
 
-// Registry holds the generators sbom-hub knows about.
+// Registry holds the generators echo-sbom-hub knows about.
 type Registry struct{ gens []Generator }
 
 // NewRegistry builds the default registry using the real command runner.

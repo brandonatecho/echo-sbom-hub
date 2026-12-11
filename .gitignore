@@ -1,5 +1,5 @@
 /dist/
-/sbom-hub
+/echo-sbom-hub
 *.test
 coverage.out
 web/node_modules/
