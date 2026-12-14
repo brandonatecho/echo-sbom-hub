@@ -14,12 +14,12 @@ import (
 	"sync"
 	"time"
 
-	"github.com/buildecho/echo-sbom-hub/internal/dtrack"
-	"github.com/buildecho/echo-sbom-hub/internal/echoapi"
-	"github.com/buildecho/echo-sbom-hub/internal/echocover"
-	"github.com/buildecho/echo-sbom-hub/internal/generate"
-	"github.com/buildecho/echo-sbom-hub/internal/runner"
-	"github.com/buildecho/echo-sbom-hub/internal/store"
+	"github.com/brandonatecho/echo-sbom-hub/internal/dtrack"
+	"github.com/brandonatecho/echo-sbom-hub/internal/echoapi"
+	"github.com/brandonatecho/echo-sbom-hub/internal/echocover"
+	"github.com/brandonatecho/echo-sbom-hub/internal/generate"
+	"github.com/brandonatecho/echo-sbom-hub/internal/runner"
+	"github.com/brandonatecho/echo-sbom-hub/internal/store"
 )
 
 // Config carries connection settings. Secrets come from the environment only.

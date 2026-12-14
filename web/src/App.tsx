@@ -366,6 +366,7 @@ export default function App() {
       <footer className="flex flex-wrap items-center justify-between gap-2 border-t pt-4 text-xs text-muted-foreground">
         <span>Built by <a className="underline-offset-4 hover:underline" href="https://echohq.com" target="_blank" rel="noreferrer">Echo</a></span>
         <span className="flex gap-4">
+          <a className="underline-offset-4 hover:underline" href="https://github.com/brandonatecho/echo-sbom-hub" target="_blank" rel="noreferrer">GitHub</a>
           <a className="underline-offset-4 hover:underline" href="https://docs.echohq.com" target="_blank" rel="noreferrer">Echo docs</a>
           <a className="underline-offset-4 hover:underline" href="https://app.echohq.com" target="_blank" rel="noreferrer">Echo platform</a>
         </span>

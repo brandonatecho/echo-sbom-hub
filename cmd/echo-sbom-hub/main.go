@@ -18,17 +18,17 @@ import (
 	"syscall"
 	"time"
 
-	sbomhub "github.com/buildecho/echo-sbom-hub"
-	"github.com/buildecho/echo-sbom-hub/internal/dtrack"
-	"github.com/buildecho/echo-sbom-hub/internal/echocover"
-	"github.com/buildecho/echo-sbom-hub/internal/generate"
-	"github.com/buildecho/echo-sbom-hub/internal/guides"
-	"github.com/buildecho/echo-sbom-hub/internal/hub"
-	"github.com/buildecho/echo-sbom-hub/internal/runner"
-	"github.com/buildecho/echo-sbom-hub/internal/server"
-	"github.com/buildecho/echo-sbom-hub/internal/settings"
-	"github.com/buildecho/echo-sbom-hub/internal/store"
-	"github.com/buildecho/echo-sbom-hub/internal/version"
+	sbomhub "github.com/brandonatecho/echo-sbom-hub"
+	"github.com/brandonatecho/echo-sbom-hub/internal/dtrack"
+	"github.com/brandonatecho/echo-sbom-hub/internal/echocover"
+	"github.com/brandonatecho/echo-sbom-hub/internal/generate"
+	"github.com/brandonatecho/echo-sbom-hub/internal/guides"
+	"github.com/brandonatecho/echo-sbom-hub/internal/hub"
+	"github.com/brandonatecho/echo-sbom-hub/internal/runner"
+	"github.com/brandonatecho/echo-sbom-hub/internal/server"
+	"github.com/brandonatecho/echo-sbom-hub/internal/settings"
+	"github.com/brandonatecho/echo-sbom-hub/internal/store"
+	"github.com/brandonatecho/echo-sbom-hub/internal/version"
 )
 
 const usage = `echo-sbom-hub — one SBOM inventory for everything, including what Echo doesn't serve.

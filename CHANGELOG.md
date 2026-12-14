@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Entries are managed with [changie](https://changie.dev): add one with `changie new`.
 
 
+## [v0.8.0] - 2026-12-14
+### Added
+- A GitHub link in the web UI footer.
+### Changed
+- The Go module path is now github.com/brandonatecho/echo-sbom-hub, so `go install` and imports use the new repository.
+
 ## [v0.7.0] - 2026-12-14
 ### Added
 - The README now shows animated demos of the web UI and the command line, including vulnerability findings and Prefer Echo.

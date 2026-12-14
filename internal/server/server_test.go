@@ -11,9 +11,9 @@ import (
 	"testing/fstest"
 	"time"
 
-	"github.com/buildecho/echo-sbom-hub/internal/hub"
-	"github.com/buildecho/echo-sbom-hub/internal/settings"
-	"github.com/buildecho/echo-sbom-hub/internal/store"
+	"github.com/brandonatecho/echo-sbom-hub/internal/hub"
+	"github.com/brandonatecho/echo-sbom-hub/internal/settings"
+	"github.com/brandonatecho/echo-sbom-hub/internal/store"
 )
 
 func newTestServer(t *testing.T) http.Handler {

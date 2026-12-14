@@ -8,7 +8,7 @@ import (
 	"fmt"
 	"os/exec"
 
-	"github.com/buildecho/echo-sbom-hub/internal/runner"
+	"github.com/brandonatecho/echo-sbom-hub/internal/runner"
 )
 
 // ErrNotApplicable means the generator does not recognise the directory.

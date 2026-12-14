@@ -12,7 +12,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/buildecho/echo-sbom-hub/internal/echoapi"
+	"github.com/brandonatecho/echo-sbom-hub/internal/echoapi"
 )
 
 // Lookup resolves one package in the Echo catalog.

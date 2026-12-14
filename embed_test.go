@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/buildecho/echo-sbom-hub/internal/guides"
+	"github.com/brandonatecho/echo-sbom-hub/internal/guides"
 )
 
 var mdLink = regexp.MustCompile(`\]\(([^)\s]+)\)`)
