@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Entries are managed with [changie](https://changie.dev): add one with `changie new`.
 
 
+## [v0.7.0] - 2026-12-14
+### Added
+- The README now shows animated demos of the web UI and the command line, including vulnerability findings and Prefer Echo.
+### Changed
+- Release, install and signature-verification links now point to github.com/brandonatecho/echo-sbom-hub, including the cosign certificate identity and the `gh attestation verify --repo` example.
+
 ## [v0.6.0] - 2026-12-11
 ### Changed
 - Renamed the project from sbom-hub to echo-sbom-hub: the binary, release archives, container image/service, Go module and GitHub repository (buildecho/echo-sbom-hub) all use the new name, and the default data directory is now ~/.echo-sbom-hub. To keep existing settings and sources, run `mv ~/.sbom-hub ~/.echo-sbom-hub` (or pass --data ~/.sbom-hub). The SBOMHUB_* environment variables are unchanged.
